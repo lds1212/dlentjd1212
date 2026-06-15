@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이두성 | Lee Duseong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --surface2: #ebebeb;
+      --border: #dddddd;
+      --text: #111111;
+      --muted: #888888;
+      --muted2: #555555;
+      --accent: #2563eb;
+      --accent2: #1d4ed8;
+      --accent-dim: rgba(37, 99, 235, 0.08);
+      --accent-dim2: rgba(37, 99, 235, 0.15);
+      --serif: 'Noto Serif KR', serif;
+      --sans: 'Noto Sans KR', sans-serif;
+      --mono: 'Space Mono', monospace;
+      --radius: 8px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--text);
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 60px; left: 0; right: 0;
+      background: rgba(255,255,255,0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5vw 2rem;
+      z-index: 199;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block;
+      padding: 1rem 0;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    .hero-bg-glow {
+      position: absolute;
+      top: 20%; right: 10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(200,245,58,0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+    .hero-name-en {
+      font-family: var(--mono);
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted2);
+      line-height: 1.9;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 500; }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted2);
+      background: var(--surface);
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #0a0a0a;
+      font-weight: 700;
+    }
+    .btn-accent:hover { background: #d8ff55; transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--muted2);
+      background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* profile card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .profile-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .profile-img {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .profile-meta {}
+    .profile-name {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+    .profile-sub {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-row:last-child { border-bottom: none; }
+    .card-row-icon { font-size: 1rem; width: 20px; text-align: center; }
+    .card-row-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      width: 70px;
+      flex-shrink: 0;
+    }
+    .card-row-value {
+      font-size: 0.88rem;
+      color: var(--muted2);
+    }
+
+    /* ── SECTION COMMON ── */
+    .section-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 5vw;
+    }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-eyebrow::after {
+      content: '';
+      height: 1px;
+      width: 40px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      line-height: 1.15;
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 3rem;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+      transform-origin: left;
+    }
+    .about-card:hover {
+      border-color: rgba(200,245,58,0.3);
+      background: var(--surface2);
+      transform: translateY(-4px);
+    }
+    .about-card:hover::after { transform: scaleX(1); }
+    .about-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .about-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .about-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .about-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border: 1px solid rgba(200,245,58,0.25);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0 3rem;
+    }
+    .exp-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+    }
+    .exp-nav-item {
+      display: block;
+      padding: 0.6rem 0;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-decoration: none;
+      border-left: 2px solid var(--border);
+      padding-left: 1rem;
+      transition: all 0.2s;
+    }
+    .exp-nav-item:hover,
+    .exp-nav-item.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+    .timeline { position: relative; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-left {
+      text-align: right;
+      padding-top: 0.15rem;
+    }
+    .tl-date {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tl-right {
+      border-left: 1px solid var(--border);
+      padding-left: 2rem;
+      position: relative;
+    }
+    .tl-right::before {
+      content: '';
+      position: absolute;
+      left: -5px; top: 6px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+
+    }
+    .tl-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .tl-org {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .tl-desc {
+      font-size: 0.92rem;
+      color: var(--muted2);
+      line-height: 1.8;
+    }
+    .tl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+    }
+    .tl-tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid rgba(200,245,58,0.2);
+    }
+
+    /* ── SKILLS / COURSES ── */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .course-card:hover {
+      border-color: rgba(200,245,58,0.3);
+      background: var(--surface2);
+    }
+    .course-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+    .course-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+    .course-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-left {}
+    .contact-quote {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .contact-quote span { color: var(--accent); }
+    .contact-body {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .contact-link:hover {
+      border-color: rgba(200,245,58,0.35);
+      background: var(--surface2);
+      transform: translateX(4px);
+    }
+    .contact-link-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .contact-link-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+    .contact-link-value { font-size: 0.88rem; color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 100%;
+    }
+    .footer-l {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .footer-r {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-card { max-width: 420px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .exp-layout { grid-template-columns: 1fr; }
+      .exp-nav { display: none; }
+      .tl-item { grid-template-columns: 80px 1fr; gap: 0 1rem; }
+      .courses-grid { grid-template-columns: 1fr 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .tl-item { grid-template-columns: 1fr; }
+      .tl-left { text-align: left; margin-bottom: 0.4rem; }
+      .tl-right { border-left: none; padding-left: 0; }
+      .tl-right::before { display: none; }
+      .courses-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">LDS · 이두성</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="메뉴">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#courses" onclick="closeMenu()">Courses</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag"><span class="dot"></span> 고려대학교 · 2026학번 재학중</div>
+      <h1 class="hero-name">이두성</h1>
+      <p class="hero-name-en">LEE DUSEONG</p>
+      <p class="hero-desc">
+        <strong>고려대학교 서어서문학과</strong>에 재학 중인 2006년생입니다.<br />
+        스페인어권 언어와 문화를 공부하며, 러닝과 게임으로 일상에 리듬을 더합니다.<br />
+        코딩 에이전트와 협업하는 바이브코딩에 흥미를 느끼고 있습니다.
+      </p>
+      <div class="hero-chips">
+        <span class="chip">서어서문학과</span>
+        <span class="chip">2006년생</span>
+        <span class="chip">정시 입학</span>
+        <span class="chip">바이브코딩</span>
+        <span class="chip">러닝</span>
+        <span class="chip">리그 오브 레전드</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-accent" href="#contact">연락하기 →</a>
+        <a class="btn btn-outline" href="#experience">경험 보기</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="profile-wrap">
+          <div class="profile-img">이</div>
+          <div class="profile-meta">
+            <div class="profile-name">이두성</div>
+            <div class="profile-sub">2026131516 · 서어서문학과</div>
+          </div>
+        </div>
+        <div class="card-row">
+          <span class="card-row-icon">🏫</span>
+          <span class="card-row-label">소속</span>
+          <span class="card-row-value">고려대학교 문과대학</span>
+        </div>
+        <div class="card-row">
+          <span class="card-row-icon">📚</span>
+          <span class="card-row-label">전공</span>
+          <span class="card-row-value">서어서문학과</span>
+        </div>
+        <div class="card-row">
+          <span class="card-row-icon">📅</span>
+          <span class="card-row-label">학번</span>
+          <span class="card-row-value">2026학번 (정시 입학)</span>
+        </div>
+        <div class="card-row">
+          <span class="card-row-icon">📍</span>
+          <span class="card-row-label">위치</span>
+          <span class="card-row-value">서울, 대한민국</span>
+        </div>
+        <div class="card-row">
+          <span class="card-row-icon">🧑</span>
+          <span class="card-row-label">성별</span>
+          <span class="card-row-value">남자</span>
+        </div>
+        <div class="card-row">
+          <span class="card-row-icon">🎂</span>
+          <span class="card-row-label">생일</span>
+          <span class="card-row-value">12월 12일 (2006년생)</span>
+        </div>
+        <div class="card-row">
+          <span class="card-row-icon">🩸</span>
+          <span class="card-row-label">혈액형</span>
+          <span class="card-row-value">O형</span>
+        </div>
+        <div class="card-row">
+          <span class="card-row-icon">🏹</span>
+          <span class="card-row-label">별자리</span>
+          <span class="card-row-value">궁수자리 (사수자리)</span>
+        </div>
+        <div class="card-row">
+          <span class="card-row-icon">✉️</span>
+          <span class="card-row-label">이메일</span>
+          <span class="card-row-value">lds34757486@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <p class="section-eyebrow">About me</p>
+    <h2 class="section-heading">관심사와 취미</h2>
+    <p class="section-sub">일상을 채우는 것들, 나를 만드는 것들</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <span class="about-icon">🎮</span>
+        <div class="about-title">리그 오브 레전드</div>
+        <div class="about-desc">오랫동안 즐겨온 게임. 빠른 판단력과 팀 커뮤니케이션이 중요한 전략 게임으로, 매 판마다 새로운 변수를 다루는 재미가 있다.</div>
+        <span class="about-tag">전략 · 팀플레이</span>
+      </div>
+      <div class="about-card">
+        <span class="about-icon">🏃</span>
+        <div class="about-title">러닝</div>
+        <div class="about-desc">달리는 시간은 하루를 리셋하는 시간. 생각을 정리하거나 아무 생각도 안 하거나, 그 두 가지 모두 러닝으로 가능하다.</div>
+        <span class="about-tag">건강 · 루틴</span>
+      </div>
+      <div class="about-card">
+        <span class="about-icon">🌐</span>
+        <div class="about-title">스페인어 & 라틴문화</div>
+        <div class="about-desc">전공 언어이자 관심사. 스페인어는 단순한 학업이 아니라 다른 세계관과 사람들을 만나는 창문이라고 생각한다.</div>
+        <span class="about-tag">언어 · 문화</span>
+      </div>
+      <div class="about-card">
+        <span class="about-icon">💻</span>
+        <div class="about-title">바이브코딩</div>
+        <div class="about-desc">코딩을 모르던 내가 AI 에이전트와 협업해 직접 웹사이트를 만들어낸 경험. 아이디어만 있으면 구현할 수 있다는 것이 가장 큰 매력.</div>
+        <span class="about-tag">AI · 개발</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <p class="section-eyebrow">Experience</p>
+    <h2 class="section-heading">학업 및 경험</h2>
+    <p class="section-sub">지금까지 걸어온 길</p>
+    <div class="exp-layout">
+      <nav class="exp-nav">
+        <a class="exp-nav-item active" href="#experience">대학교</a>
+        <a class="exp-nav-item" href="#experience">갭이어</a>
+        <a class="exp-nav-item" href="#experience">프로젝트</a>
+      </nav>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-left">
+            <div class="tl-date">2026 — 현재</div>
+          </div>
+          <div class="tl-right">
+            <div class="tl-title">고려대학교 서어서문학과</div>
+            <div class="tl-org">문과대학 · 학번 2026131516</div>
+            <div class="tl-desc">
+              정시로 입학. 스페인어 언어학, 라틴아메리카 문학, 이베리아 문화를 공부하고 있다.
+              1학기에는 한국어 글쓰기, 중국 외교정책, 과학기술사회론, SW 프로그래밍 기초 등
+              다양한 교양 과목을 수강했다.
+            </div>
+            <div class="tl-tags">
+              <span class="tl-tag">스페인어</span>
+              <span class="tl-tag">라틴문학</span>
+              <span class="tl-tag">이베리아문화</span>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-left">
+            <div class="tl-date">2026 · 1학기</div>
+          </div>
+          <div class="tl-right">
+            <div class="tl-title">자기소개 웹사이트 제작</div>
+            <div class="tl-org">SW 프로그래밍 기초 · 기말 프로젝트</div>
+            <div class="tl-desc">
+              HTML, CSS, JavaScript를 활용한 개인 포트폴리오 웹사이트 제작.
+              PRD를 작성하고 코딩 에이전트와 협업하는 바이브코딩 방식으로 구현했다.
+              GitHub Pages를 통해 실제로 배포까지 완료했다.
+            </div>
+            <div class="tl-tags">
+              <span class="tl-tag">HTML/CSS</span>
+              <span class="tl-tag">JavaScript</span>
+              <span class="tl-tag">GitHub Pages</span>
+              <span class="tl-tag">바이브코딩</span>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-left">
+            <div class="tl-date">2025</div>
+          </div>
+          <div class="tl-right">
+            <div class="tl-title">갭이어</div>
+            <div class="tl-org">자기계발 · 대입 준비</div>
+            <div class="tl-desc">
+              정시 준비와 함께 다양한 경험을 쌓은 한 해.
+              목표를 향해 꾸준히 나아가는 법을 배웠다.
+            </div>
+            <div class="tl-tags">
+              <span class="tl-tag">자기계발</span>
+              <span class="tl-tag">목표 설정</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-wrap">
+    <p class="section-eyebrow">Courses</p>
+    <h2 class="section-heading">수강 과목</h2>
+    <p class="section-sub">2026년 1학기 주요 과목</p>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-icon">✍️</div>
+        <div class="course-name">한국어 글쓰기</div>
+        <div class="course-desc">논리적 글쓰기 훈련. 학술 보고서 및 에세이 작성 능력 함양.</div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🌏</div>
+        <div class="course-name">중국 외교정책 & 동아시아 국제관계</div>
+        <div class="course-desc">미중 경쟁 구도 속 동아시아 외교 전략 분석.</div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🔬</div>
+        <div class="course-name">과학기술사회론</div>
+        <div class="course-desc">기술과 사회의 상호작용을 비판적으로 탐구하는 과목.</div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">💡</div>
+        <div class="course-name">SW 프로그래밍 기초</div>
+        <div class="course-desc">HTML/CSS/JS 기초 및 바이브코딩 실습. 웹사이트 제작 프로젝트.</div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🇪🇸</div>
+        <div class="course-name">스페인어 기초</div>
+        <div class="course-desc">전공 언어인 스페인어 발음, 문법, 기초 회화 학습.</div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">📖</div>
+        <div class="course-name">이베리아·라틴아메리카 문화의 이해</div>
+        <div class="course-desc">스페인과 라틴아메리카의 역사, 문화, 문학 전반 탐구.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <p class="section-eyebrow">Contact</p>
+    <h2 class="section-heading">연락하기</h2>
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <p class="contact-quote">
+          안녕하세요,<br /><span>이두성</span>입니다.
+        </p>
+        <p class="contact-body">
+          궁금한 점이 있거나 이야기를 나누고 싶다면<br />
+          언제든 편하게 연락해 주세요.<br /><br />
+          이메일로 연락 주시면 확인 후 답장드리겠습니다.
+        </p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:lds34757486@gmail.com">
+          <span class="contact-link-icon">✉️</span>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">lds34757486@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-link" href="tel:01034757486">
+          <span class="contact-link-icon">📱</span>
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-value">010-3475-7486</div>
+          </div>
+        </a>
+        <a class="contact-link" href="https://github.com/lds1212" target="_blank">
+          <span class="contact-link-icon">🐙</span>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-value">github.com/lds1212</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-l">© 2026 이두성 · Lee Duseong</div>
+  <div class="footer-r">고려대학교 서어서문학과 · 2026131516</div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+</script>
+</body>
+</html>
